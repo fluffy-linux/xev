@@ -893,6 +893,7 @@ usage (const char *errmsg)
 "                                  owner_grab_button randr button",
 "           This option can be specified multiple times to select multiple",
 "           event masks.",
+"    -version                            print version and exit",
 "",
 NULL};
     const char **cpp;
