@@ -420,7 +420,7 @@ do_KeymapNotify(XEvent *eventp)
         if (i == 16 && !single_line) {
             output(InitialNewLine | Indent, "       ");
         }
-        output(0, "%-3u ", (unsigned int) e->key_vector[i]);
+        output(0, "%-3u ", (unsigned char) e->key_vector[i]);
     }
     output_new_line();
 }
