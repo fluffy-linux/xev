@@ -125,7 +125,7 @@ output(enum OutputFlags flags, const char* format, ...)
     }
 }
 
-static void
+static void _X_NORETURN
 graceful_exit(int status)
 {
     if (single_line) {
