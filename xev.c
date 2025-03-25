@@ -1332,10 +1332,19 @@ main(int argc, char **argv)
                 continue;
             case 'v':
                 puts(PACKAGE_STRING);
-                exit(0);
+                exit(EXIT_SUCCESS);
             case 'h':
                 if (strcmp(arg, "-help") == 0)
                     usage(NULL, EXIT_SUCCESS);
+                else
+                    goto unrecognized;
+            case '-':
+                if (strcmp(arg, "--help") == 0)
+                    usage(NULL, EXIT_SUCCESS);
+                else if (strcmp(arg, "--version") == 0) {
+                    puts(PACKAGE_STRING);
+                    exit(EXIT_SUCCESS);
+                }
                 else
                     goto unrecognized;
             default:
