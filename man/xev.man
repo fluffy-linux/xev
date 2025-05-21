@@ -1,4 +1,4 @@
-.TH XEV 1 __xorgversion__
+.TH XEV 1 2025-03-24 __xorgversion__
 .SH NAME
 xev - print contents of X events
 .SH SYNOPSIS
@@ -9,7 +9,6 @@ xev - print contents of X events
     [\fB\-help\fP|\fB\-version\fP]
 .fi
 .SH DESCRIPTION
-.PP
 \fBXev\fP creates a window and then asks the X server to send it
 \fIevents\fP whenever anything happens to the window (such as it being
 moved, resized, typed in, clicked in, etc.).  You can also attach it to an
@@ -61,7 +60,8 @@ The
 .B \-event
 option can be specified multiple times to select multiple types of events.
 When not specified, all events are selected.
-Available event masks: \fBkeyboard mouse expose visibility structure substructure
+Available event masks:
+\fBkeyboard mouse expose visibility structure substructure
 focus property colormap owner_grab_button randr button\fP
 .TP 8
 .B \-help
