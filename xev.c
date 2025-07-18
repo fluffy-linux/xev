@@ -95,6 +95,19 @@ enum OutputFlags {
 
 static void usage(const char *errmsg, int exitstatus) _X_NORETURN;
 
+static int
+ignore_errors(Display *display, XErrorEvent *ev)
+{
+    return 0;
+}
+
+static XErrorHandler
+set_error_handler(Display *display, XErrorHandler handler)
+{
+    XSync(display, False);
+    return XSetErrorHandler(handler);
+}
+
 static void
 output_new_line(void)
 {
@@ -936,8 +949,9 @@ do_RRNotify_OutputChange(XEvent *eventp, XRRScreenResources *screen_resources)
 
     if (screen_resources) {
         int i;
-
+        XErrorHandler handler = set_error_handler(dpy, ignore_errors);
         output_info = XRRGetOutputInfo(dpy, screen_resources, e->output);
+        set_error_handler(dpy, handler);
         for (i = 0; i < screen_resources->nmode; i++)
             if (screen_resources->modes[i].id == e->mode) {
                 mode_info = &screen_resources->modes[i];
@@ -1010,8 +1024,11 @@ do_RRNotify_OutputProperty(XEvent *eventp,
     XRROutputInfo *output_info = NULL;
     char *property = XGetAtomName(dpy, e->property);
 
-    if (screen_resources)
+    if (screen_resources) {
+        XErrorHandler handler = set_error_handler(dpy, ignore_errors);
         output_info = XRRGetOutputInfo(dpy, screen_resources, e->output);
+        set_error_handler(dpy, handler);
+    }
     output(Indent | NewLine, "subtype XRROutputPropertyChangeNotifyEvent");
     if (output_info)
         output(Indent, "output %s, ", output_info->name);
