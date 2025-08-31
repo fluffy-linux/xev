@@ -96,7 +96,7 @@ enum OutputFlags {
 static void usage(const char *errmsg, int exitstatus) _X_NORETURN;
 
 static int
-ignore_errors(Display *display, XErrorEvent *ev)
+ignore_errors(_X_UNUSED Display *display, _X_UNUSED XErrorEvent *ev)
 {
     return 0;
 }
@@ -1072,7 +1072,8 @@ do_RRNotify(XEvent *eventp)
 
 static void
 set_sizehints(XSizeHints *hintp, int min_width, int min_height,
-              int defwidth, int defheight, int defx, int defy, char *geom)
+              int defwidth, int defheight,
+              _X_UNUSED int defx, _X_UNUSED int defy, char *geom)
 {
     int geom_result;
 
