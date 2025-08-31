@@ -530,7 +530,7 @@ do_CreateNotify(XEvent *eventp)
     output(Indent | NewLine,
            "parent 0x%lx, window 0x%lx, (%d,%d), width %d, height %d",
            e->parent, e->window, e->x, e->y, e->width, e->height);
-    output(NewLine, "border_width %d, override %s",
+    output(Indent | NewLine, "border_width %d, override %s",
            e->border_width, e->override_redirect ? Yes : No);
 }
 
